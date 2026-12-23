@@ -5,11 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>유비드 선패드 UV 이벤트 | 선착순 100명 베타테스트</title>
-  <meta name="description" content="유비드 선패드 UV 이벤트 선착순 100명 베타테스트. 미션 완료 시 선패드 무료증정 · UV카메라는 체험 후 반납.">
-  <meta property="og:title" content="유비드 선패드 UV 이벤트 | 미션 완료 시 선패드 무료증정 · UV카메라는 체험 후 반납">
+  <title>유비드 선패드 UV 이벤트 | 신청이 끝났습니다</title>
+  <meta name="description" content="유비드 선패드 UV 카메라 체험단 신청이 끝났습니다. 참여 중인 분을 위한 촬영과 반납 안내를 확인하실 수 있습니다.">
+  <meta property="og:title" content="유비드 선패드 UV 이벤트 | 신청이 끝났습니다">
   <meta property="og:description"
-    content="유비드 선패드 UV 이벤트 선착순 100명 베타테스트. 미션 완료 시 선패드 무료증정 · UV카메라는 체험 후 반납.">
+    content="유비드 선패드 UV 카메라 체험단 신청이 끝났습니다. 참여 중인 분을 위한 촬영과 반납 안내를 확인하실 수 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://event.uvid.co.kr/event/uv-camera/?v=20260731-1455">
   <meta property="og:image" content="https://event.uvid.co.kr/event/uv-camera/images/og-image.png?v=20260731-1455">
@@ -21,15 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://event.uvid.co.kr/event/uv-camera/images/og-image.png?v=20260731-1455">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" as="image" href="/event/uv-camera/images/hero-video-poster-pc.jpg"
-    media="(min-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="/event/uv-camera/images/hero-video-poster-mobile.jpg"
-    media="(max-width: 767px)" fetchpriority="high">
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="/event/uv-camera/styles.css">
-  <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
-  <script src="/event/uv-camera/app.js" defer></script>
   <script src="/event/uv-camera/inapp-open.js" defer></script>
 
   <!-- Meta Pixel Code (UVID: 727154800448524) -->
@@ -65,49 +59,6 @@
   <!-- End Mixpanel -->
 
   <script>
-    let soundEnabled = false;
-
-    function enableSoundOnce() {
-      if (soundEnabled) return;
-
-      const isMobile = window.innerWidth <= 768;
-      const video = document.querySelector(
-        isMobile ? '.video.mobile video' : '.video.pc video'
-      );
-
-      if (video) {
-        try {
-          video.muted = false;
-          video.volume = 1;
-          const p = video.play();
-          if (p && p.catch) p.catch(function () {});
-          soundEnabled = true;
-        } catch (err) {
-          console.warn('Video unmute failed:', err);
-        }
-      }
-
-      document.removeEventListener('click', enableSoundOnce);
-      document.removeEventListener('touchstart', enableSoundOnce);
-      document.removeEventListener('scroll', enableSoundOnce);
-    }
-
-    document.addEventListener('click', enableSoundOnce);
-    document.addEventListener('touchstart', enableSoundOnce);
-    document.addEventListener('scroll', enableSoundOnce, { passive: true });
-
-    window.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('#main .video video').forEach(function (video) {
-        function markPlaying() { video.classList.add('is-playing'); }
-        if (!video.paused && video.readyState >= 3) markPlaying();
-        video.addEventListener('playing', markPlaying);
-        const p = video.play();
-        if (p && p.catch) p.catch(function () {});
-      });
-    });
-  </script>
-
-  <script>
     // FAQ 아코디언 — 각 항목 독립 토글
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.faq-question').forEach(btn => {
@@ -115,66 +66,6 @@
           btn.parentElement.classList.toggle('active');
         });
       });
-    });
-  </script>
-
-  <script>
-    // 광고 유입용 메인 흐름: 히어로 → 신청폼 → 상세 접기
-    document.addEventListener('DOMContentLoaded', () => {
-      const hero = document.getElementById('main');
-      const apply = document.getElementById('apply');
-      const deadline = document.querySelector('.deadline-section');
-      const steps = document.querySelector('.steps-section');
-      const notice = document.querySelector('.notice-section');
-      const faq = document.querySelector('.faq-section');
-      if (!hero || !apply || !deadline || !steps || !notice || !faq) return;
-
-      hero.insertAdjacentElement('afterend', apply);
-
-      const accordions = document.createElement('section');
-      accordions.className = 'main-accordions';
-
-      const missionFragment = document.createDocumentFragment();
-      [
-        [deadline, 'main-deadline-block'],
-        [steps, 'main-steps-block'],
-        [notice, 'main-notice-block']
-      ].forEach(([section, className]) => {
-        const block = document.createElement('div');
-        block.className = `main-detail-block ${className}`;
-        while (section.firstChild) block.appendChild(section.firstChild);
-        missionFragment.appendChild(block);
-        section.remove();
-      });
-
-      const faqFragment = document.createDocumentFragment();
-      const faqBlock = document.createElement('div');
-      faqBlock.className = 'main-detail-block main-faq-block';
-      while (faq.firstChild) faqBlock.appendChild(faq.firstChild);
-      faqFragment.appendChild(faqBlock);
-      faq.remove();
-
-      const revealContent = (details, fragment) => {
-        details.addEventListener('toggle', () => {
-          const content = details.querySelector('.main-detail-content');
-          if (!details.open || content.childElementCount) return;
-          content.appendChild(fragment);
-          content.querySelectorAll('.fade-up').forEach(element => element.classList.add('in-view'));
-        });
-      };
-
-      const missionDetails = document.createElement('details');
-      missionDetails.className = 'main-details';
-      missionDetails.innerHTML = '<summary><span>안내사항</span><small>UV카메라는 체험 후 반납 · 선패드는 증정 · 7일 내 촬영/인증</small></summary><div class="main-detail-content"></div>';
-      revealContent(missionDetails, missionFragment);
-
-      const faqDetails = document.createElement('details');
-      faqDetails.className = 'main-details';
-      faqDetails.innerHTML = '<summary><span>자주 묻는 질문</span></summary><div class="main-detail-content"></div>';
-      revealContent(faqDetails, faqFragment);
-
-      accordions.append(missionDetails, faqDetails);
-      apply.appendChild(accordions);
     });
   </script>
 
@@ -227,8 +118,6 @@
     // 스크롤 거리에 따라 위로가기 버튼 노출/숨김
     document.addEventListener('DOMContentLoaded', () => {
       const fabTop = document.getElementById('fabTop');
-      const stickyApply = document.querySelector('.sticky-apply-cta');
-      const applicationForm = document.getElementById('applicationForm');
 
       const SHOW_AFTER = 400; // 400px 스크롤 후 노출
 
@@ -242,21 +131,6 @@
 
       window.addEventListener('scroll', toggleVisibility, { passive: true });
       toggleVisibility(); // 초기 상태 확인
-
-      // 폼 구간에서는 제출 버튼을 가리지 않도록 하단 CTA를 숨깁니다.
-      if (stickyApply && applicationForm && 'IntersectionObserver' in window) {
-        const formObserver = new IntersectionObserver(entries => {
-          const formVisible = entries.some(entry => entry.isIntersecting);
-          stickyApply.classList.toggle('is-hidden', formVisible);
-          stickyApply.setAttribute('aria-hidden', formVisible ? 'true' : 'false');
-          if (formVisible) {
-            stickyApply.setAttribute('tabindex', '-1');
-          } else {
-            stickyApply.removeAttribute('tabindex');
-          }
-        }, { threshold: 0.01 });
-        formObserver.observe(applicationForm);
-      }
     });
   </script>
 
@@ -267,54 +141,37 @@
       padding: 0;
       min-width: 0;
     }
+
+    body { background: #fff; padding-bottom: 0; }
+    .faq-item.active .faq-answer { max-height: none; }
+    .agreed + .agreed { margin-top: 28px; }
+    .agreed h3 { font-size: 1em; font-weight: 700; margin-bottom: 8px; }
+    .agreed p { margin-top: 6px; }
+    .agreed p > strong:first-child { margin-right: 6px; }
+    .closed-section { padding: 96px 20px 88px; text-align: center; background: #FFF6F2; }
+    .closed-eyebrow { font-size: 16px; font-weight: 600; color: var(--orange); }
+    .closed-title { margin-top: 12px; font-size: 44px; line-height: 1.3; font-weight: 800; color: var(--text-dark); word-break: keep-all; }
+    .closed-desc { margin: 18px 0 32px; font-size: 18px; line-height: 1.65; color: var(--text-dark); word-break: keep-all; }
+    @media (max-width: 767px) {
+      .closed-section { padding: 64px 20px 56px; }
+      .closed-eyebrow { font-size: 14px; }
+      .closed-title { font-size: 32px; }
+      .closed-desc { margin: 14px 0 26px; font-size: 16px; }
+    }
   </style>
 </head>
 
 <body>
 
-  <section id="main" class="layout">
-    <div class="videoWrap">
-      <div class="mainVideo" data-ez="contents-1adw4yz-1">
-        <picture class="hero-video-poster" aria-hidden="true">
-          <source media="(max-width: 767px)" srcset="/event/uv-camera/images/hero-video-poster-mobile.jpg">
-          <img src="/event/uv-camera/images/hero-video-poster-pc.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-        </picture>
-        <div class="video pc">
-          <video autoplay muted loop playsinline preload="auto"
-            poster="/event/uv-camera/images/hero-video-poster-pc.jpg">
-            <source src="/event/uv-camera/videos/hero-pc.webm" type="video/webm">
-            <source src="/event/uv-camera/videos/hero-pc.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="video mobile">
-          <video autoplay muted loop playsinline preload="auto"
-            poster="/event/uv-camera/images/hero-video-poster-mobile.jpg">
-            <source src="/event/uv-camera/videos/hero-mobile.webm" type="video/webm">
-            <source src="/event/uv-camera/videos/hero-mobile.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-      <!-- 히어로 영상 오버레이 — 가치 카피 (시각 디테일은 엘렌 영역) -->
-      <div class="hero-overlay">
-        <p class="hero-overlay-eyebrow">유비드 선패드 UV 이벤트</p>
-        <h1 class="hero-overlay-headline">선착순 100명 베타테스트</h1>
-        <p class="hero-overlay-sub">최대 <strong>249,000원 상당</strong></p>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- 마감 안내 -->
-  <section class="deadline-section">
-    <div class="container fade-up">
-      <h2 class="section-title">한정 모집 · 선착순 마감 시 종료</h2>
-      <p class="deadline-desc">
-        <span class="highlight">SNS에 후기 작성 + 카카오 채널 친구추가 시 추가 혜택 UP!</span>
-      </p>
+  <!-- 신청 마감 안내 (2026-12-23) -->
+  <section id="closed" class="closed-section">
+    <div class="container">
+      <p class="closed-eyebrow">유비드 선패드 UV 카메라 체험단</p>
+      <h1 class="closed-title">신청이 끝났습니다</h1>
+      <p class="closed-desc">많은 관심에 감사드립니다.<br>참여 중인 분은 아래에서<br class="m-br"> 촬영과 반납 안내를 확인해 주세요.</p>
       <div class="btn-group">
-        <a class="btn btn-primary" href="https://uvid.co.kr/member/login.html?returnUrl=%2F" target="_blank" rel="noopener">공식몰 회원가입</a>
-        <a class="btn btn-secondary" href="http://pf.kakao.com/_xcdWxon/chat" target="_blank" rel="noopener">카카오 채널 친구추가</a>
+        <a class="btn btn-primary" href="http://pf.kakao.com/_xcdWxon/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+        <a class="btn btn-secondary" href="https://uvid.co.kr/" target="_blank" rel="noopener">유비드 공식몰 보기</a>
       </div>
     </div>
   </section>
@@ -354,19 +211,19 @@
   <!-- 안내 사항 -->
   <section class="notice-section">
     <div class="notice-inner container">
-      <h2 class="notice-title fade-up">안내 사항</h2>
+      <h2 class="notice-title fade-up">참여 중인 분을 위한 안내</h2>
       <div class="text fade-up">
         <p class="notice-text">
           제품 수령 후 7일 이내 촬영 영상 콘텐츠 제출 및 UV 카메라를 반납해주셔야 합니다.<br>(미이행 시 약관에 따라 법적 책임을 물을 수 있습니다.)<br>콘텐츠 미완료·중도 포기로 반납하시는 경우, UV 카메라 회수(반납) 배송비는 참여자 부담입니다.
         </p>
         <p class="notice-text">
-          영상 콘텐츠는 <strong>동결단 네이버 카페</strong>에 <strong>[UV인증]닉네임+느낀점</strong>으로 인증글을 업로드해주세요.
+          불가피한 사유로 기한 내 이행이 어려운 경우, 반드시 기한 전에 유비드 고객센터와 협의해야 합니다.
+        </p>
+        <p class="notice-text">
+          영상 콘텐츠는 <strong><a href="https://cafe.naver.com/sacevve" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">동결단 네이버 카페</a></strong>에 <strong>[UV인증]닉네임+느낀점</strong>으로 인증글을 업로드해주세요.
         </p>
         <p class="notice-text">
           제출 영상은 반드시 <strong>가공 없는 원본</strong>이어야 합니다. 얼굴을 <strong>모자이크·이모지 등으로 가려 식별이 어려운 콘텐츠</strong>, 얼굴이나 제품 사용 장면이 잘린 영상, UV 카메라 화면 확인이 어려운 콘텐츠는 인증이 어려울 수 있으며, 필요 시 재촬영을 요청드리거나 콘텐츠 보상 제공이 어려울 수 있습니다.
-        </p>
-        <p class="notice-text">
-          이벤트 선정 시 알림톡으로 동결단 카페 가입 안내 및 상세 촬영 가이드 링크를 전달드립니다.
         </p>
       </div>
       <div class="notice-card fade-up">
@@ -377,7 +234,6 @@
             <li>9:16 릴스 1건 게시 <em>(촬영·연출 가이드 제공)</em>
               <p>UV 전·후 비교컷 필수 / 핵심 성분(엑토인 등) 1개 이상 언급</p>
             </li>
-            <li>팔로워 <b>5,000명 이상</b> 지원 가능 · <b>10,000명 이상 우선 선정</b><em> (피부·뷰티·라이프 스타일·아웃도어 카테고리 / 최근 릴스 조회수·참여율 기준 개별 심사)</em></li>
             <li>해시태그 필수 포함
               <p class="back_line hash">#유비드선패드 #UV카메라챌린지 @uvid.kr 멘션</p>
             </li>
@@ -413,13 +269,11 @@
       <div class="fade-up">
         <div class="faq-item active">
           <button class="faq-question">
-            <span>UV 카메라 체험은 정말 0원인가요?</span>
+            <span>UV 카메라는 어떻게 반납하나요?</span>
             <span class="faq-icon"><img src="/event/uv-camera/images/weui_arrow-outlined.svg"></span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <strong>촬영·인증 콘텐츠 제출과 UV 카메라 반납을 모두 완료하는 조건의 0원 체험단입니다.</strong><br>
-              선정되면 신청 폼에서 선택한 연결 단자에 맞는 UV 카메라가 제품과 함께 발송되며, 상세 미션 방법은 동결단 카페 공지사항에서 확인하실 수 있습니다.<br>
               UV 카메라 반납 방법은 유비드 카카오톡 채널로 문의 부탁드립니다.<br>단, 콘텐츠 미완료·중도 포기 시에는 회수 배송비가 참여자 부담으로 발생할 수 있습니다.
             </div>
           </div>
@@ -444,21 +298,6 @@
       <div class="fade-up">
         <div class="faq-item active">
           <button class="faq-question">
-            <span>공식몰 회원가입을 해야 신청할 수 있나요?</span>
-            <span class="faq-icon"><img src="/event/uv-camera/images/weui_arrow-outlined.svg"></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              비회원도 신청 가능합니다. 단, 선착순 한정 수량이라 회원 신청자가 우선 선정됩니다.<br>
-              현재 공식몰 회원가입 시 12만원 쿠폰팩이 즉시 지급되고 있으며 해당 이벤트 신청 시 우선 선정이 가능합니다.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fade-up">
-        <div class="faq-item active">
-          <button class="faq-question">
             <span>게시물은 언제까지 유지해야 하나요?</span>
             <span class="faq-icon"><img src="/event/uv-camera/images/weui_arrow-outlined.svg"></span>
           </button>
@@ -474,193 +313,27 @@
       <div class="fade-up">
         <div class="faq-item active">
           <button class="faq-question">
-            <span>미당첨 시 알림이 오나요?</span>
+            <span>신청했는데 선정 결과는 어떻게 알 수 있나요?</span>
             <span class="faq-icon"><img src="/event/uv-camera/images/weui_arrow-outlined.svg"></span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              당첨자분들께 별도 안내가 진행됩니다.<br>
-              미당첨 시 별도 안내드리지 않으나 추후 진행되는 이벤트를 우선 안내받으실 수 있습니다.
+              선정된 분께만 따로 안내드리며, 미당첨 시 별도 안내는 드리지 않습니다.
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-
-  <section id="apply" class="layout">
-
-    <h2 class="faq-title">UVID 선패드 출시 전,<br>100명 한정 무료 테스트 신청</h2>
-    <p class="apply-scarcity-pill">선착순 100명 · 마감 시 조기종료</p>
-    <p class="apply-subline">미션 완료 시 선패드 무료증정</p>
-    <!-- 신청 폼 -->
-    <form id="applicationForm" class="apply-container" novalidate>
-      <div class="form-progress" aria-label="신청 진행 단계">
-        <div class="form-progress-track"><span id="formProgressBar"></span></div>
-        <div class="form-progress-steps">
-          <span data-step-indicator="1">신청유형</span>
-          <span data-step-indicator="2">기본정보</span>
-          <span data-step-indicator="3">배송지·단자</span>
-          <span data-step-indicator="4">SNS</span>
-          <span data-step-indicator="5">동의</span>
-        </div>
-        <p class="form-step-title" id="formStepTitle" aria-live="polite">1단계 · 신청유형</p>
-      </div>
-
-      <!-- 신청 유형 라디오 -->
-      <section class="type-section" data-form-step="1">
-        <label class="field-label">신청 유형<span class="req">*</span></label>
-        <div class="type-radio-group">
-          <label class="type-radio type-select-card apply-card active">
-            <input type="radio" name="type" value="free_trial" checked>
-            <span class="card-badge">선택1</span>
-            <span class="cont">
-              <span class="card-image"><img src="/event/uv-camera/images/sunpad_m.webp" alt="유비드 선패드 싱글팩"></span>
-              <span class="title">
-                <span>참여형</span>
-                <strong class="card-title">콘텐츠 챌린지</strong>
-                <span class="card-subtitle">촬영·인증 완료 시 싱글팩 제공(49,000원 상당)</span>
-              </span>
-              <span class="card-list">
-                <span><img src="/event/uv-camera/images/Vector.svg" alt="">누구나 신청 가능</span>
-                <span><img src="/event/uv-camera/images/Vector.svg" alt="">5분 컷 간단 촬영</span>
-                <span><img src="/event/uv-camera/images/Vector.svg" alt="">카페 인증글 업로드</span>
-              </span>
-            </span>
-          </label>
-          <label class="type-radio type-select-card apply-card">
-            <input type="radio" name="type" value="influencer_challenge">
-            <span class="card-badge all">선택2</span>
-            <span class="cont">
-              <span class="card-image"><img src="/event/uv-camera/images/sunpad_6_m.webp" alt="유비드 선패드 본품 6개"></span>
-              <span class="title">
-                <span>SNS형</span>
-                <strong class="card-title">인플루언서 챌린지</strong>
-                <span class="card-subtitle">촬영·게시 완료 시 선패드 본품 6개 제공<br>(249,000원 상당)</span>
-              </span>
-              <span class="card-list">
-                <span><img src="/event/uv-camera/images/Vector.svg" alt="">팔로워 5,000명 ~ 1만명+</span>
-                <span><img src="/event/uv-camera/images/Vector.svg" alt="">인스타 게시 6개월 유지</span>
-                <span><img src="/event/uv-camera/images/Vector.svg" alt="">계정 무료 광고 부스트 지원</span>
-              </span>
-            </span>
-          </label>
-        </div>
-      </section>
-
-      <hr class="divider" data-form-step="1">
-
-      <!-- 공통 필드 -->
-      <div class="form-grid">
-
-        <div class="field" id="field-name" data-form-step="2">
-          <label for="nameInput">성명<span class="req">*</span></label>
-          <input type="text" id="nameInput" name="name" placeholder="성명을 입력해 주세요." autocomplete="name">
-          <span class="error-msg" id="nameError" aria-live="polite"></span>
-        </div>
-
-        <div class="field" id="field-tel" data-form-step="2">
-          <label for="telInput">연락처<span class="req">*</span></label>
-          <input type="tel" id="telInput" name="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="13">
-          <span class="error-msg" id="telError" aria-live="polite"></span>
-        </div>
-
-        <div class="field full form-step-note" data-form-step="4">
-          <strong>공식몰 회원 우선 선정 안내</strong>
-          <span>비회원도 신청 가능하며, 한정 수량으로 공식몰 회원은 발송 선정 시 우선 검토됩니다.</span>
-        </div>
-
-        <div class="field full" id="field-gender" data-form-step="2">
-          <label class="field-label">성별<span class="req">*</span></label>
-          <div class="gender-radio-group">
-            <label class="gender-radio"><input type="radio" name="gender" value="female"><span>여성</span></label>
-            <label class="gender-radio"><input type="radio" name="gender" value="male"><span>남성</span></label>
-          </div>
-          <span class="error-msg" id="genderError" aria-live="polite"></span>
-        </div>
-
-        <div class="field" id="field-ageGroup" data-form-step="2">
-          <label for="ageGroupInput">연령대<span class="req">*</span></label>
-          <select id="ageGroupInput" name="age_group">
-            <option value="">선택해 주세요</option>
-            <option value="19-24">19-24</option>
-            <option value="25-29">25-29</option>
-            <option value="30-34">30-34</option>
-            <option value="35-39">35-39</option>
-            <option value="40-49">40-49</option>
-            <option value="50plus">50+</option>
-          </select>
-          <span class="error-msg" id="ageGroupError" aria-live="polite"></span>
-        </div>
-
-        <div class="field full" id="field-snsUrl" data-form-step="4">
-          <label for="snsUrlInput">인스타그램 URL<span class="req sns-req" id="snsUrlReq"
-              style="display:none;">*</span></label>
-          <input type="url" id="snsUrlInput" name="snsUrl" placeholder="https://instagram.com/계정명">
-          <span class="hint-msg insta-hint">계정 입력 시 선정 확률 UP</span>
-          <span class="error-msg" id="snsUrlError" aria-live="polite"></span>
-        </div>
-
-        <div class="field full" id="field-address" data-form-step="3">
-          <label>배송지<span class="req">*</span></label>
-          <div class="address-row">
-            <input type="text" id="postcodeInput" name="postcode" placeholder="우편번호" readonly>
-            <button type="button" class="btn-addr-search" onclick="searchAddress()">주소검색</button>
-          </div>
-          <input type="text" id="addressInput" name="address" placeholder="주소" readonly class="address-line">
-          <input type="text" id="addressDetailInput" name="addressDetail" placeholder="상세 주소를 입력해 주세요.">
-          <span class="error-msg" id="addressError" aria-live="polite"></span>
-          <div class="postcode-layer" id="postcodeLayer" hidden aria-hidden="true">
-            <div class="postcode-layer-head">
-              <strong>주소 검색</strong>
-              <button type="button" class="btn-postcode-close" onclick="closePostcodeLayer()">닫기</button>
-            </div>
-            <div class="postcode-embed" id="postcodeEmbed"></div>
-          </div>
-        </div>
-
-        <div class="field full" id="field-phoneOs" data-form-step="3">
-          <label class="field-label">사용 중인 휴대폰 연결 단자<span class="req">*</span></label>
-          <div class="phone-os-radio-group">
-            <label class="phone-os-radio">
-              <input type="radio" name="phone_os" value="8pin">
-              <span>8핀</span>
-            </label>
-            <label class="phone-os-radio">
-              <input type="radio" name="phone_os" value="ctype">
-              <span>C타입</span>
-            </label>
-          </div>
-          <span class="hint-msg">· 휴대폰 연결 단자에 맞는 UV 카메라(8핀용/C타입용)를 보내드려요!</span>
-          <span class="error-msg" id="phoneOsError" aria-live="polite"></span>
-        </div>
-
-      </div>
-
-      <hr class="divider" data-form-step="5">
-
-      <!-- 동의 체크박스 4개 -->
-      <div class="consent-section">
-
-        <label class="check-row all-consent-row" data-form-step="5">
-          <input type="checkbox" id="allConsentInput">
-          <span>전체 동의합니다</span>
-        </label>
-
-        <!-- 1. 개인정보 수집·이용 (필수) -->
-        <div class="field full" id="field-consent" data-form-step="5">
-          <details class="consent-details">
-            <summary>
-              <span class="consent-summary-label">
-                <input type="checkbox" class="consent-summary-checkbox" data-consent-target="consentInput" aria-label="개인정보 수집·이용 동의">
-                <span>개인정보 수집·이용 동의 <em class="req-text">(필수)</em></span>
-              </span>
-              <span class="consent-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="consent-detail-body">
-              <div class="privacy-box">
-                <p><strong>0. 참여 자격</strong>본 이벤트는 만 14세 이상만 신청 가능합니다.</p>
+      <div class="fade-up">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>참여할 때 동의한 내용을 다시 보고 싶어요</span>
+            <span class="faq-icon"><img src="/event/uv-camera/images/weui_arrow-outlined.svg"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <div class="agreed"><h3>개인정보 수집·이용</h3>
+<p><strong>0. 참여 자격</strong>본 이벤트는 만 14세 이상만 신청 가능합니다.</p>
                 <p><strong>1. 수집 항목</strong>이름, 연락처, 배송지, 휴대폰 연결 단자, 성별, 연령대, (선택) 인스타그램 계정</p>
                 <p><strong>2. 이용 목적</strong>이벤트 신청 접수, 신청자 본인 확인, 선정 여부 안내, 혜택 제공 관련 안내, 문의 응대 및 운영 관리</p>
                 <p><strong>2-1. 보상 발송·콘텐츠 회수·UV 카메라 반납 운영 활용</strong>수집된 개인정보(이름·연락처·주소)는 보상 발송, 콘텐츠 회수 안내, UV 카메라 반납
@@ -671,121 +344,35 @@
                   보관이 필요한 경우 해당 기간 동안 보관.</p>
                 <p><strong>4. 동의 거부 권리</strong>개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 동의하지 않을 경우 이벤트 신청이 제한될 수 있습니다.</p>
               </div>
-              <label class="check-row">
-                <input type="checkbox" id="consentInput" name="consent">
-                <span>개인정보 수집·이용에 동의합니다. <em class="req-text">(필수)</em></span>
-              </label>
-              <span class="error-msg" id="consentError" aria-live="polite"></span>
-            </div>
-          </details>
-        </div>
-
-        <!-- 2. 콘텐츠 2차 마케팅 활용 (필수) -->
-        <div class="field full" id="field-marketing" data-form-step="5">
-          <details class="consent-details">
-            <summary>
-              <span class="consent-summary-label">
-                <input type="checkbox" class="consent-summary-checkbox" data-consent-target="marketingInput" aria-label="콘텐츠 2차 마케팅 활용 동의">
-                <span>콘텐츠 2차 마케팅 활용 동의 <em class="req-text">(필수)</em></span>
-              </span>
-              <span class="consent-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="consent-detail-body">
-              <div class="privacy-box">
-                <p>유비드는 본 이벤트로 제출되는 영상·사진·게시물을 다음 채널에서 자유롭게 활용할 수 있습니다.</p>
+              <div class="agreed"><h3>콘텐츠 2차 마케팅 활용</h3>
+<p>유비드는 본 이벤트로 제출되는 영상·사진·게시물을 다음 채널에서 자유롭게 활용할 수 있습니다.</p>
                 <p><strong>활용 채널</strong>유비드 광고 소재(메타·구글·네이버 등), 상세페이지, 공식 SNS, 자사몰, 제휴 매체</p>
                 <p><strong>활용 기간</strong>제출일로부터 영구 (참여자 요청 시 협의 가능)</p>
                 <p><strong>2차 가공</strong>크롭·자막·BGM 추가 등 광고 송출에 필요한 가공 포함</p>
                 <p><strong>원본 제출 조건</strong>광고·상세페이지 활용을 위해 제출 콘텐츠는 얼굴을 모자이크·이모지 등으로 가리지 않은 원본이어야 합니다. 얼굴 식별이 불가한 콘텐츠, 얼굴·제품 사용 장면이 잘린 영상, UV 카메라 화면 확인이 어려운 콘텐츠는 인증 미완료로 간주되어 재촬영 요청 또는 보상 제공이 어려울 수 있습니다.</p>
               </div>
-              <label class="check-row">
-                <input type="checkbox" id="marketingInput" name="marketingConsent">
-                <span>콘텐츠 2차 마케팅 활용에 동의합니다. <em class="req-text">(필수)</em></span>
-              </label>
-              <span class="error-msg" id="marketingError" aria-live="polite"></span>
-            </div>
-          </details>
-        </div>
-
-        <!-- 3. 콘텐츠 제출·UV 카메라 반납 의무 (필수, 모두) -->
-        <div class="field full" id="field-legal" data-form-step="5">
-          <details class="consent-details">
-            <summary>
-              <span class="consent-summary-label">
-                <input type="checkbox" class="consent-summary-checkbox" data-consent-target="legalInput" aria-label="콘텐츠 제출 및 UV 카메라 반납 의무 동의">
-                <span>콘텐츠 제출·UV 카메라 반납 의무 동의 <em class="req-text">(필수)</em></span>
-              </span>
-              <span class="consent-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="consent-detail-body">
-              <div class="privacy-box legal-consent-box">
-                <p>본인은 체험 제품과 UV 카메라를 수령한 후, <strong>제품 수령일로부터 7일 이내</strong>에 안내된 콘텐츠를 제출·게시하고 UV 카메라를 반납해야 함을 확인합니다.</p>
+              <div class="agreed"><h3>콘텐츠 제출·UV 카메라 반납 의무</h3>
+<p>본인은 체험 제품과 UV 카메라를 수령한 후, <strong>제품 수령일로부터 7일 이내</strong>에 안내된 콘텐츠를 제출·게시하고 UV 카메라를 반납해야 함을 확인합니다.</p>
                 <p>정당한 사유 없이 위 의무를 이행하지 않고, 유비드의 별도 이행 요청에도 응하지 않을 경우 다음 비용에 대한 손해배상 청구 및 관련 법령에 따른 조치가 진행될 수 있습니다.</p>
                 <p><strong>콘텐츠 미제출·후기 미게시</strong>제공받은 제품의 판매가 및 최초 발송 배송비</p>
                 <p><strong>콘텐츠 미완료·중도 포기(카메라 반납)</strong>UV 카메라 회수(반납) 배송비 참여자 부담</p>
                 <p><strong>UV 카메라 미반납·분실·훼손</strong>UV 카메라 가액 및 반납·회수 과정에서 실제 발생한 비용</p>
                 <p>불가피한 사유로 기한 내 이행이 어려운 경우, 반드시 기한 전에 유비드 고객센터와 협의해야 합니다.</p>
               </div>
-              <label class="check-row">
-                <input type="checkbox" id="legalInput" name="agree_legal">
-                <span>위 콘텐츠 제출·게시 및 UV 카메라 반납 의무와 미이행 시 비용 청구 기준을 확인했으며 이에 동의합니다. <em class="req-text">(필수)</em></span>
-              </label>
-              <span class="error-msg" id="legalError" aria-live="polite"></span>
-            </div>
-          </details>
-        </div>
-
-        <!-- 4. 메타 파트너십 광고 (SNS형 필수, 참여형 비표시) -->
-        <div class="field full sns-only" id="field-partnership" data-form-step="5">
-          <details class="consent-details">
-            <summary>
-              <span class="consent-summary-label">
-                <input type="checkbox" class="consent-summary-checkbox" data-consent-target="partnershipInput" aria-label="메타 파트너십 광고 동의">
-                <span>메타 파트너십 광고 동의 <em class="req-text">(SNS형 필수)</em></span>
-              </span>
-              <span class="consent-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="consent-detail-body">
-              <div class="privacy-box partnership-box">
-                <p class="partnership-headline">💎 <strong>유비드가 게시물에 무료 광고 부스트를 드립니다 (필수)</strong></p>
+              <div class="agreed"><h3>메타 파트너십 광고(SNS형)</h3>
+<p class="partnership-headline">💎 <strong>유비드가 게시물에 무료 광고 부스트를 드립니다 (필수)</strong></p>
                 <p>메타 파트너십 광고는 브랜드가 광고 비용을 부담해 인플루언서 게시물의 도달·노출을 높여드리는 기능입니다.</p>
                 <p>✓ 계정 성장에 무료로 활용 가능</p>
                 <p>✓ 광고비 전액 유비드가 부담</p>
                 <p>✓ 게시물 삭제 시 자동 종료 (통제권 게시자)</p>
               </div>
-              <label class="check-row">
-                <input type="checkbox" id="partnershipInput" name="partnershipConsent">
-                <span>메타 파트너십 광고에 동의합니다. <em class="req-text">(SNS형 필수)</em></span>
-              </label>
-              <span class="error-msg" id="partnershipError" aria-live="polite"></span>
             </div>
-          </details>
+          </div>
         </div>
-
       </div>
-
-      <!-- 전체 오류 메시지 -->
-      <div id="formFeedback" class="form-feedback" aria-live="polite"></div>
-
-      <div class="form-nav">
-        <button type="button" id="prevStepBtn" class="btn-step btn-step-back" hidden>이전</button>
-        <button type="button" id="nextStepBtn" class="btn-step btn-step-next">다음</button>
-      </div>
-
-      <!-- 제출 버튼 -->
-      <div class="submit-wrap" id="submitWrap" hidden>
-        <button type="submit" id="submitBtn" class="btn-submit">
-          <span class="btn-label">무료 테스트 신청 완료하기</span>
-          <span class="btn-spinner" aria-hidden="true"></span>
-        </button>
-      </div>
-    </form>
-
-    <!-- 신청 완료 시 별도 페이지(complete.html)로 이동 -->
-
+    </div>
   </section>
 
-  <a class="sticky-apply-cta" href="#apply">지금 신청하기</a>
 
   <div class="fab-container">
     <!-- 채팅 버튼 -->

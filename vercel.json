@@ -13,6 +13,9 @@
   "redirects": [
     { "source": "/uv-camera", "destination": "/event/uv-camera/", "permanent": false },
     { "source": "/uv-camera/", "destination": "/event/uv-camera/", "permanent": false },
-    { "source": "/event/uv-camera", "destination": "/event/uv-camera/", "permanent": false }
+    { "source": "/event/uv-camera", "destination": "/event/uv-camera/", "permanent": false },
+    { "source": "/event/uv-camera/ad", "destination": "/event/uv-camera/", "permanent": false },
+    { "source": "/event/uv-camera/ad/", "destination": "/event/uv-camera/", "permanent": false },
+    { "source": "/event/uv-camera/ad/index.html", "destination": "/event/uv-camera/", "permanent": false }
   ]
 }
